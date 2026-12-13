@@ -1,0 +1,206 @@
+{
+  "name": "arctic-sea-ice-volume",
+  "title": "Arctic Sea Ice Volume (PIOMAS), 1979 to 2026",
+  "description": "Daily, monthly and yearly Arctic sea ice volume from 1979 to February 2026, from the PIOMAS ice-ocean model of the University of Washington's Polar Science Center. September ice volume has fallen by three-quarters, from 16,900 km³ in 1979 to 4,000 km³ in 2025; the lowest September was 2012, at 3,800 km³.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "arctic sea ice volume",
+    "PIOMAS",
+    "sea ice thickness",
+    "arctic ice melt",
+    "september sea ice minimum",
+    "arctic sea ice decline",
+    "climate change arctic",
+    "polar science center",
+    "sea ice volume anomaly",
+    "how much arctic ice is left",
+    "arctic ice by year",
+    "cubic kilometres of ice"
+  ],
+  "licenses": [
+    {
+      "name": "other-factual",
+      "title": "No licence stated. The Polar Science Center publishes the series for download and asks users to cite Schweiger et al. (2011) and Zhang and Rothrock (2003); the values are model estimates (facts), which are not protected by copyright in the US, where the data is published. Cite as the source asks.",
+      "path": "https://psc.apl.uw.edu/research/projects/arctic-sea-ice-volume-anomaly/data/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Polar Science Center, University of Washington: PIOMAS ice volume data (v2.1), daily and monthly",
+      "path": "https://psc.apl.uw.edu/research/projects/arctic-sea-ice-volume-anomaly/data/"
+    },
+    {
+      "title": "Schweiger, A., et al. (2011), Uncertainty in modeled Arctic sea ice volume, J. Geophys. Res. 116, C00D06",
+      "path": "https://doi.org/10.1029/2011JC007084"
+    },
+    {
+      "title": "Zhang, J., and D. A. Rothrock (2003), Modeling global sea ice with a thickness and enthalpy distribution model in generalized curvilinear coordinates, Mon. Weather Rev. 131, 845–861",
+      "path": "https://doi.org/10.1175/1520-0493(2003)131%3C0845:MGSIWA%3E2.0.CO;2"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/arctic-sea-ice-volume-yearly.csv",
+      "name": "yearly",
+      "title": "Yearly: annual mean, September and April volume, daily minimum and maximum, 1979 to 2025",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "annual_mean_1000km3",
+            "type": "number",
+            "description": "Mean of the twelve monthly volumes, thousand km³."
+          },
+          {
+            "name": "september_1000km3",
+            "type": "number",
+            "description": "September mean volume (near the yearly low), thousand km³."
+          },
+          {
+            "name": "april_1000km3",
+            "type": "number",
+            "description": "April mean volume (near the yearly high), thousand km³."
+          },
+          {
+            "name": "daily_minimum_1000km3",
+            "type": "number",
+            "description": "Lowest daily volume in the year, thousand km³."
+          },
+          {
+            "name": "daily_maximum_1000km3",
+            "type": "number",
+            "description": "Highest daily volume in the year, thousand km³."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/arctic-sea-ice-volume-monthly.csv",
+      "name": "monthly",
+      "title": "Monthly mean volume, January 1979 to February 2026",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Month."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "month_number",
+            "type": "integer",
+            "description": "Month, 1 to 12."
+          },
+          {
+            "name": "volume_1000km3",
+            "type": "number",
+            "description": "Mean sea ice volume over the PIOMAS Arctic domain, thousand km³."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/arctic-sea-ice-volume-daily.csv",
+      "name": "daily",
+      "title": "Daily volume, 1 January 1979 to 28 February 2026",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date (1 January plus day_of_year minus 1)."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "day_of_year",
+            "type": "integer",
+            "description": "Day of the year, 1 to 365 (PIOMAS models 365 days a year, so 31 December of a leap year is missing)."
+          },
+          {
+            "name": "volume_1000km3",
+            "type": "number",
+            "description": "Sea ice volume over the PIOMAS Arctic domain, thousand km³."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "september",
+      "title": "September Arctic sea ice volume has fallen by three-quarters since 1979",
+      "description": "Arctic sea ice volume in September (monthly mean), thousand km³, 1979 to 2025 (PIOMAS model estimates). 16,900 km³ in 1979, the lowest September in 2012 at 3,800 km³, and 4,000 km³ in 2025.",
+      "resourceName": "yearly",
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "mark": {
+          "type": "line",
+          "point": true,
+          "strokeWidth": 2,
+          "color": "#2563eb",
+          "tooltip": true
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d"
+            },
+            "scale": {
+              "zero": false,
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "september_1000km3",
+            "type": "quantitative",
+            "title": "September ice volume (thousand km³)",
+            "scale": {
+              "domain": [
+                0,
+                18
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
