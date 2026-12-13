@@ -170,7 +170,6 @@
         "height": 320,
         "mark": {
           "type": "line",
-          "point": true,
           "strokeWidth": 2,
           "color": "#2563eb",
           "tooltip": true
