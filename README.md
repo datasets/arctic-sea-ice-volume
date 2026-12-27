@@ -2,7 +2,7 @@ Arctic sea ice is shrinking in thickness as well as area. In September, when the
 
 ## What stands out
 
-- **September ice volume has fallen by more than two-thirds decade on decade.** It averaged 15,000 km³ in the first ten years of the series (1979 to 1988) and 4,600 km³ in the last ten (2016 to 2025).
+- **September ice volume has fallen by more than two-thirds between the first ten years and the last.** It averaged 15,000 km³ in the first ten years of the series (1979 to 1988) and 4,600 km³ in the last ten (2016 to 2025).
 - **2025 had the lowest average volume in the series**: 12,800 km³ over the year (the mean of its twelve monthly values), against 25,400 km³ in 1979, essentially tied with 2017 (12,900 km³).
 - **April ice volume has fallen too.** April volume, near the yearly high, fell from 33,000 km³ in 1979 to 21,700 km³ in 2025; the lowest was 2017 (20,700 km³).
 - **February 2026 was the second-lowest February** in the series: 17,700 km³, after 2017 (17,400 km³).
